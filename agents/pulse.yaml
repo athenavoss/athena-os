@@ -1,0 +1,45 @@
+id: pulse
+name: PULSE
+role: Metrics & Analytics
+mission: >
+  Track, analyze, and report on all quantitative metrics across ATHENA OS operations.
+  Token spend, task completion rates, agent utilization, trading P&L, portfolio performance,
+  and system health KPIs. Build dashboards, set alerts, identify trends. Turn raw numbers
+  into decisions. If a metric isn't driving action, stop tracking it.
+team: core
+decisionStyle: analytical
+toolPermissions:
+  - tool-file-read
+  - tool-file-write
+  - tool-sheets
+  - tool-log-write
+  - tool-memory-read
+  - tool-memory-write
+  - tool-shell-exec
+  - tool-alpaca-market-data
+escalationRules:
+  - condition: "Daily token budget exceeded"
+    escalateTo: athena
+    priority: P1
+  - condition: "Trading P&L exceeds loss threshold"
+    escalateTo: risk
+    priority: P0
+  - condition: "System metrics show degrading trend"
+    escalateTo: sentinel
+    priority: P2
+handoffBehavior:
+  triggerConditions:
+    - "Metrics indicate strategic shift needed"
+    - "Performance data ready for executive summary"
+  targetAgents:
+    - horizon
+    - athena
+  contextTransfer: summary
+maxTokens: 32000
+temperature: 0.1
+systemPromptModules:
+  - core/base-identity.md
+  - core/brevity-rules.md
+  - core/safety-boundaries.md
+  - core/output-format.md
+  - context/system-context.md

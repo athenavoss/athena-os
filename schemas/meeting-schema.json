@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://athena-os.github.io/schemas/meeting-schema.json",
+  "title": "ATHENA Meeting Record",
+  "description": "Schema for multi-agent meetings in the ATHENA OS meeting engine. Meetings are structured deliberations where agents collaborate on decisions, critiques, brainstorms, or synthesis.",
+  "type": "object",
+  "required": ["id", "topic", "goal", "participants", "moderator", "maxRounds", "mode", "turns"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^mtg-[a-z0-9]{8}$",
+      "description": "Unique meeting identifier."
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 200,
+      "description": "Meeting topic or agenda item."
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 500,
+      "description": "What this meeting should produce — a decision, a plan, a critique, ideas."
+    },
+    "participants": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 2,
+      "description": "Agent IDs participating in this meeting.",
+      "uniqueItems": true
+    },
+    "moderator": {
+      "type": "string",
+      "description": "Agent ID responsible for facilitating and synthesizing the discussion."
+    },
+    "maxRounds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "description": "Maximum number of discussion rounds before forcing a conclusion."
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["discussion", "critique", "synthesis", "brainstorm"],
+      "description": "Meeting format. Discussion=open deliberation. Critique=adversarial review. Synthesis=combining inputs. Brainstorm=divergent ideation."
+    },
+    "turns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["agentId", "round", "content", "timestamp"],
+        "properties": {
+          "agentId": { "type": "string" },
+          "round": { "type": "integer", "minimum": 1 },
+          "content": { "type": "string" },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "referencedTurns": {
+            "type": "array",
+            "items": { "type": "integer" },
+            "description": "Indices of prior turns this response references."
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": ["agree", "disagree", "neutral", "conditional"],
+            "description": "Agent's stance relative to the emerging consensus."
+          }
+        }
+      },
+      "description": "Ordered list of agent contributions."
+    },
+    "outcome": {
+      "type": ["object", "null"],
+      "properties": {
+        "recommendation": {
+          "type": "string",
+          "description": "The meeting's primary recommendation or decision."
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Collective confidence in the recommendation."
+        },
+        "dissent": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "agentId": { "type": "string" },
+              "reason": { "type": "string" }
+            }
+          },
+          "description": "Agents who disagreed and why. Dissent is valuable signal."
+        },
+        "actionItems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["description", "assignedTo"],
+            "properties": {
+              "description": { "type": "string" },
+              "assignedTo": { "type": "string" },
+              "deadline": { "type": ["string", "null"], "format": "date-time" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

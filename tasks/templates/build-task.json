@@ -1,0 +1,27 @@
+{
+  "template": "build-task",
+  "version": "1.0",
+  "fields": {
+    "id": "TASK-XXXX",
+    "title": "Build: {feature}",
+    "status": "pending",
+    "priority": "P1",
+    "assigned_to": "forge",
+    "description": "Design and implement {feature}. Follow architecture standards in /docs/architecture.md.",
+    "expected_outputs": [
+      "Working implementation",
+      "Tests passing",
+      "Documentation updated",
+      "Integration verified"
+    ],
+    "tags": ["build", "engineering"],
+    "parameters": {
+      "feature": "",
+      "stack": "next.js | python | bash | mixed",
+      "repo": "",
+      "branch": "feature/{feature-slug}",
+      "review_required": true,
+      "dependencies": []
+    }
+  }
+}

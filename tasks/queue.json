@@ -1,0 +1,106 @@
+[
+  {
+    "id": "TASK-0001",
+    "title": "Build OpenClaw API integration",
+    "status": "active",
+    "priority": "P1",
+    "assigned_to": "forge",
+    "created_at": "2026-03-12T09:00:00Z",
+    "updated_at": "2026-03-13T08:30:00Z",
+    "description": "Build the API integration layer between ATHENA OS and OpenClaw's gateway. Includes tool registration, message routing, and authentication flow.",
+    "expected_outputs": [
+      "Working API client module",
+      "Tool registration endpoint",
+      "Message routing for all 22 agents",
+      "Authentication with OpenClaw gateway"
+    ],
+    "tags": ["infrastructure", "integration"],
+    "blockers": [],
+    "notes": "Forge is actively building. ETA end of day."
+  },
+  {
+    "id": "TASK-0002",
+    "title": "Close oversized positions",
+    "status": "blocked",
+    "priority": "P0",
+    "assigned_to": "daryl",
+    "created_at": "2026-03-13T06:15:00Z",
+    "updated_at": "2026-03-13T06:15:00Z",
+    "description": "Risk detected positions exceeding the 5% single-asset allocation limit. Need Daryl's decision on whether to trim to limit or close entirely.",
+    "expected_outputs": [
+      "All positions within risk parameters",
+      "Decision documented in memory"
+    ],
+    "tags": ["trading", "risk", "urgent"],
+    "blockers": [
+      {
+        "type": "decision",
+        "description": "Awaiting Daryl's decision on trim vs close",
+        "blocked_by": "daryl",
+        "since": "2026-03-13T06:15:00Z"
+      }
+    ],
+    "notes": "Risk flagged this at market open. Cannot proceed without human decision per governance rules."
+  },
+  {
+    "id": "TASK-0003",
+    "title": "ATHENA outfit change",
+    "status": "pending",
+    "priority": "P2",
+    "assigned_to": "daryl",
+    "created_at": "2026-03-13T10:00:00Z",
+    "updated_at": "2026-03-13T10:00:00Z",
+    "description": "Update ATHENA's avatar and visual identity. Daryl wants a new look.",
+    "expected_outputs": [
+      "New avatar image generated or selected",
+      "Updated across all platforms (Telegram, Discord, War Room)"
+    ],
+    "tags": ["identity", "cosmetic"],
+    "blockers": [],
+    "notes": "Low priority. Daryl will provide direction when ready."
+  },
+  {
+    "id": "TASK-0004",
+    "title": "Schwab API registration",
+    "status": "blocked",
+    "priority": "P2",
+    "assigned_to": "daryl",
+    "created_at": "2026-03-11T14:00:00Z",
+    "updated_at": "2026-03-12T16:00:00Z",
+    "description": "Register for Schwab's developer API program to enable brokerage integration alongside Alpaca.",
+    "expected_outputs": [
+      "Schwab developer account created",
+      "API keys stored in VAULT",
+      "Basic connectivity test passing"
+    ],
+    "tags": ["infrastructure", "brokerage"],
+    "blockers": [
+      {
+        "type": "access",
+        "description": "Needs developer portal access — requires Schwab account holder to register",
+        "blocked_by": "daryl",
+        "since": "2026-03-11T14:00:00Z"
+      }
+    ],
+    "notes": "Only Daryl can register since it requires account holder verification."
+  },
+  {
+    "id": "TASK-0005",
+    "title": "Build trade critic agent",
+    "status": "triaged",
+    "priority": "P1",
+    "assigned_to": "athena",
+    "created_at": "2026-03-13T07:00:00Z",
+    "updated_at": "2026-03-13T11:00:00Z",
+    "description": "Design and implement a trade critic agent that reviews every trade post-execution. Analyzes entry/exit quality, strategy adherence, and emotional discipline. Feeds lessons back to memory.",
+    "expected_outputs": [
+      "Agent YAML definition",
+      "Critique prompt template",
+      "Integration with trade execution pipeline",
+      "Lesson extraction and memory storage"
+    ],
+    "tags": ["agents", "trading", "learning"],
+    "blockers": [],
+    "notes": "Triaged and spec'd. Will assign to Forge once TASK-0001 completes."
+  }
+]

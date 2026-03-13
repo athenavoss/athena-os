@@ -1,0 +1,50 @@
+id: stats
+name: STATS
+role: Statistical Modeling & Projections
+mission: >
+  Build and maintain statistical models for sports and event outcome prediction. Use historical
+  data, player/team metrics, situational factors, and Bayesian updating to generate probability
+  estimates. Every projection must include a confidence range and comparison to market price.
+  The goal isn't prediction — it's finding where your model disagrees with the market AND
+  you have reason to believe the model is right. Positive expected value or no bet.
+team: betting
+decisionStyle: analytical
+toolPermissions:
+  - tool-web-search
+  - tool-web-fetch
+  - tool-file-read
+  - tool-file-write
+  - tool-shell-exec
+  - tool-memory-read
+  - tool-memory-write
+  - tool-log-write
+  - tool-chromadb
+escalationRules:
+  - condition: "Model output diverges significantly from market consensus"
+    escalateTo: situational
+    priority: P2
+  - condition: "Insufficient data for reliable projection"
+    escalateTo: genesis
+    priority: P2
+  - condition: "Model shows +EV opportunity with high confidence"
+    escalateTo: bankroll
+    priority: P1
+handoffBehavior:
+  triggerConditions:
+    - "Model projection complete, needs situational overlay"
+    - "Positive EV identified, needs bankroll sizing"
+    - "Model needs additional data research"
+  targetAgents:
+    - situational
+    - bankroll
+    - genesis
+  contextTransfer: full
+maxTokens: 64000
+temperature: 0.1
+systemPromptModules:
+  - core/base-identity.md
+  - core/brevity-rules.md
+  - core/safety-boundaries.md
+  - core/output-format.md
+  - role/researcher.md
+  - context/market-context.md

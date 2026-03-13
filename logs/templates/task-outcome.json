@@ -1,0 +1,21 @@
+{
+  "schema": "task-outcome-log",
+  "version": "1.0",
+  "fields": {
+    "id": "log-uuid",
+    "timestamp": "2026-03-13T12:00:00Z",
+    "task_id": "TASK-XXXX",
+    "title": "Task title",
+    "agent": "agent-name",
+    "previous_status": "active",
+    "new_status": "completed",
+    "duration_minutes": 0,
+    "expected_outputs": [],
+    "actual_outputs": [],
+    "outputs_met": true,
+    "total_tokens": 0,
+    "total_cost_usd": 0.0,
+    "lessons": [],
+    "notes": ""
+  }
+}

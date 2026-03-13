@@ -1,0 +1,20 @@
+{
+  "schema": "error-log",
+  "version": "1.0",
+  "fields": {
+    "id": "log-uuid",
+    "timestamp": "2026-03-13T12:00:00Z",
+    "severity": "error | warn | critical",
+    "agent": "agent-name",
+    "task_id": "TASK-XXXX",
+    "tool": "tool_name",
+    "error_type": "timeout | auth_failure | rate_limit | validation | unknown",
+    "message": "Human-readable error description",
+    "stack_trace": "",
+    "input_context": {},
+    "recovery_action": "retry | escalate | skip | abort",
+    "recovered": false,
+    "escalated_to": null,
+    "related_logs": []
+  }
+}

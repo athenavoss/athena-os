@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-03-13T12:00:00Z",
+  "totalEntries": 4,
+  "entries": [
+    {
+      "id": "mem-a1b2c3d4",
+      "type": "decision",
+      "title": "Trading Capital Limit Set to $10,000",
+      "path": "decisions/2026-03-13-trading-capital-limit.json",
+      "created": "2026-03-13T10:00:00Z",
+      "confidence": 1.0,
+      "tags": ["trading", "capital", "risk-management"]
+    },
+    {
+      "id": "mem-e5f6g7h8",
+      "type": "lesson",
+      "title": "Never Fake Results — Integrity is Non-Negotiable",
+      "path": "lessons/2026-03-13-never-fake-results.json",
+      "created": "2026-03-13T10:30:00Z",
+      "confidence": 1.0,
+      "tags": ["integrity", "core-principle", "verification"]
+    },
+    {
+      "id": "mem-i9j0k1l2",
+      "type": "fact",
+      "title": "Daryl's Profile and Preferences",
+      "path": "facts/daryl-profile.json",
+      "created": "2026-03-13T09:00:00Z",
+      "confidence": 1.0,
+      "tags": ["user", "daryl", "preferences"]
+    },
+    {
+      "id": "mem-m3n4o5p6",
+      "type": "decision",
+      "title": "Trade Execution Playbook v1",
+      "path": "playbooks/trade-execution-playbook.json",
+      "created": "2026-03-13T11:00:00Z",
+      "confidence": 0.9,
+      "tags": ["trading", "playbook", "execution", "pipeline"]
+    }
+  ]
+}

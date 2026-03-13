@@ -1,0 +1,16 @@
+{
+  "id": "mem-m3n4o5p6",
+  "type": "decision",
+  "content": "Trade Execution Playbook v1 — The standard operating procedure for executing trades through the ATHENA OS trading pipeline.\n\n## Pipeline Stages\n\n### Stage 1: Signal Generation (QUANT)\n- Scan watchlist using technical indicators, statistical patterns, and cross-asset correlations.\n- Generate candidate signals with entry price, direction, and initial confidence score.\n- Backtest signal against recent data (minimum 30 trading days).\n- Output: Signal object with ticker, direction, entry, preliminary stop/target.\n\n### Stage 2: Macro Overlay (MACRO)\n- Check economic calendar for upcoming events that could impact the trade.\n- Assess current market regime (risk-on/off, trending/ranging, crisis).\n- Verify signal alignment with macro thesis.\n- Output: Macro context score (supports/neutral/conflicts) with reasoning.\n\n### Stage 3: Flow Confirmation (FLOW)\n- Read order flow for institutional activity signals.\n- Check options flow for unusual activity in the ticker.\n- Assess current liquidity conditions.\n- Output: Flow confirmation (confirms/neutral/contradicts) with key observations.\n\n### Stage 4: Risk Validation (RISK)\n- Validate position size against portfolio limits (max 5% per position).\n- Check correlation with existing positions.\n- Verify daily loss limit hasn't been reached.\n- Calculate risk/reward ratio (minimum 2:1).\n- Set final stop loss and position size.\n- Output: Approved trade ticket or rejection with reason.\n\n### Stage 5: Execution (EXEC)\n- Receive approved trade ticket from RISK.\n- Determine optimal order type (limit preferred for non-urgent entries).\n- Place order via Alpaca API.\n- Monitor fill status.\n- Report execution quality (fill price vs expected price).\n- Output: Execution confirmation with fill details.\n\n### Stage 6: Monitoring (PULSE + SENTINEL)\n- Track open position P&L.\n- Monitor stop loss proximity.\n- Alert on significant adverse movement.\n- Log all position updates.\n\n### Stage 7: Exit\n- Execute exit when target hit, stop hit, or thesis invalidated.\n- Log complete trade lifecycle.\n- Store lessons learned in memory.\n- Update model performance metrics.",
+  "context": "Established as the canonical trade execution workflow. All automated trades must follow this pipeline. No shortcuts allowed. Any agent attempting to skip stages should be flagged and the trade rejected.",
+  "confidence": 0.9,
+  "source": "athena",
+  "tags": ["trading", "playbook", "execution", "pipeline", "standard-operating-procedure"],
+  "timestamps": {
+    "created": "2026-03-13T11:00:00Z",
+    "lastAccessed": "2026-03-13T12:00:00Z",
+    "lastModified": null
+  },
+  "accessCount": 2,
+  "expiresAt": null
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://athena-os.github.io/schemas/log-schema.json",
+  "title": "ATHENA Log Entry",
+  "description": "Schema for operational log entries in the ATHENA OS observability system. Logs capture tool calls, task outcomes, errors, token usage, latency metrics, and learning events.",
+  "type": "object",
+  "required": ["id", "timestamp", "type", "agentId", "details", "success"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^log-[a-z0-9]{12}$",
+      "description": "Unique log entry identifier."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of the event."
+    },
+    "type": {
+      "type": "string",
+      "enum": ["tool_call", "task_outcome", "error", "token_usage", "latency", "learning"],
+      "description": "Log entry category."
+    },
+    "agentId": {
+      "type": "string",
+      "description": "Agent that generated this log entry."
+    },
+    "details": {
+      "type": "object",
+      "description": "Type-specific payload.",
+      "properties": {
+        "toolId": { "type": "string" },
+        "taskId": { "type": "string" },
+        "input": { "type": "object" },
+        "output": { "type": "object" },
+        "errorMessage": { "type": "string" },
+        "errorCode": { "type": "string" },
+        "stackTrace": { "type": "string" },
+        "model": { "type": "string" },
+        "promptTokens": { "type": "integer" },
+        "completionTokens": { "type": "integer" },
+        "endpoint": { "type": "string" },
+        "learningType": { "type": "string" },
+        "insight": { "type": "string" },
+        "memoryId": { "type": "string" }
+      }
+    },
+    "tokensUsed": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Total tokens consumed by this operation."
+    },
+    "latencyMs": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Wall-clock time in milliseconds."
+    },
+    "success": {
+      "type": "boolean",
+      "description": "Whether the operation completed successfully."
+    }
+  },
+  "additionalProperties": false
+}

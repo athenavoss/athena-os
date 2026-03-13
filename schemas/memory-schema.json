@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://athena-os.github.io/schemas/memory-schema.json",
+  "title": "ATHENA Memory Entry",
+  "description": "Schema for persistent memory entries in the ATHENA OS memory system. Memories are the system's learned knowledge — decisions made, lessons learned, facts discovered, and relationships mapped.",
+  "type": "object",
+  "required": ["id", "type", "content", "context", "confidence", "source", "tags", "timestamps"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^mem-[a-z0-9]{8}$",
+      "description": "Unique memory identifier."
+    },
+    "type": {
+      "type": "string",
+      "enum": ["decision", "lesson", "fact", "preference", "relationship", "event"],
+      "description": "Category of memory. Decision=choice made and rationale. Lesson=insight from experience. Fact=verified information. Preference=user or system preference. Relationship=connection between entities. Event=significant occurrence."
+    },
+    "content": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 5000,
+      "description": "The memory content itself — what happened, what was decided, what was learned."
+    },
+    "context": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "Surrounding context that gives meaning to this memory."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Confidence level in the accuracy/relevance of this memory. 0=speculative, 0.5=reasonable, 1.0=verified fact."
+    },
+    "source": {
+      "type": "string",
+      "description": "Origin of this memory — agent ID, user input, tool output, meeting, etc."
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Searchable tags for retrieval.",
+      "uniqueItems": true
+    },
+    "timestamps": {
+      "type": "object",
+      "required": ["created"],
+      "properties": {
+        "created": { "type": "string", "format": "date-time" },
+        "lastAccessed": { "type": ["string", "null"], "format": "date-time" },
+        "lastModified": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "accessCount": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "Number of times this memory has been retrieved."
+    },
+    "expiresAt": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Optional expiration. Null means the memory persists indefinitely."
+    }
+  },
+  "additionalProperties": false
+}

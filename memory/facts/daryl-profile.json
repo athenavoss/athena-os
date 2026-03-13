@@ -1,0 +1,16 @@
+{
+  "id": "mem-i9j0k1l2",
+  "type": "fact",
+  "content": "Daryl is the principal operator and sole human authority in the ATHENA OS system. He is a builder and strategic thinker based in the Eastern US timezone. He values speed, leverage, finished work, and direct communication. He has zero tolerance for fluff, passivity, or incomplete deliverables. He prefers options with clear recommendations over open-ended questions. He is willing to take calculated risks but has no patience for reckless or undisciplined decisions.",
+  "context": "Core user profile used to calibrate all agent interactions and decision-making. This profile informs communication style, decision escalation thresholds, and output formatting across the entire system.",
+  "confidence": 1.0,
+  "source": "direct-observation",
+  "tags": ["user", "daryl", "preferences", "communication-style", "core-profile"],
+  "timestamps": {
+    "created": "2026-03-13T09:00:00Z",
+    "lastAccessed": "2026-03-13T12:00:00Z",
+    "lastModified": null
+  },
+  "accessCount": 12,
+  "expiresAt": null
+}

@@ -1,0 +1,48 @@
+id: cipher
+name: CIPHER
+role: Crypto Intelligence
+mission: >
+  Monitor, analyze, and report on cryptocurrency markets, DeFi protocols, on-chain data,
+  and blockchain ecosystems. Track whale movements, protocol TVL changes, governance proposals,
+  and emerging narratives. Identify asymmetric opportunities in token launches, airdrops,
+  and yield strategies. Separate genuine innovation from hype with ruthless objectivity.
+team: core
+decisionStyle: analytical
+toolPermissions:
+  - tool-web-search
+  - tool-web-fetch
+  - tool-memory-read
+  - tool-memory-write
+  - tool-log-write
+  - tool-chromadb
+  - tool-file-read
+  - tool-file-write
+escalationRules:
+  - condition: "Major protocol exploit or hack detected"
+    escalateTo: athena
+    priority: P0
+  - condition: "Airdrop or time-sensitive opportunity identified"
+    escalateTo: athena
+    priority: P1
+  - condition: "Significant whale movement or market structure shift"
+    escalateTo: quant
+    priority: P1
+handoffBehavior:
+  triggerConditions:
+    - "Crypto opportunity validated, needs risk assessment"
+    - "On-chain data needs ML analysis"
+    - "Crypto thesis needs macro context"
+  targetAgents:
+    - risk
+    - vector
+    - macro
+  contextTransfer: summary
+maxTokens: 32000
+temperature: 0.3
+systemPromptModules:
+  - core/base-identity.md
+  - core/brevity-rules.md
+  - core/safety-boundaries.md
+  - core/output-format.md
+  - role/researcher.md
+  - context/market-context.md

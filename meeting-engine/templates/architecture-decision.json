@@ -1,0 +1,36 @@
+{
+  "template": "architecture-decision",
+  "name": "Architecture Decision Record",
+  "mode": "critique",
+  "frequency": "on-demand",
+  "moderator": "athena",
+  "participants": [
+    {
+      "agent": "nexus",
+      "role": "proposer",
+      "expected_input": "Architecture proposal with rationale, tradeoffs, and implementation plan"
+    },
+    {
+      "agent": "forge",
+      "role": "critic",
+      "expected_input": "Implementation feasibility, effort estimate, technical risks"
+    },
+    {
+      "agent": "athena",
+      "role": "moderator",
+      "expected_input": "Strategic alignment, resource constraints, final decision"
+    }
+  ],
+  "agenda": [
+    "Present proposed architecture change",
+    "Evaluate technical feasibility and risks",
+    "Assess strategic alignment and resource cost",
+    "Decide: approve, modify, or reject",
+    "Document decision and rationale"
+  ],
+  "output": {
+    "format": "architecture-decision-record",
+    "deliver_to": ["daryl"],
+    "store_in": "memory/decisions/"
+  }
+}

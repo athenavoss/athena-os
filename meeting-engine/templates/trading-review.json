@@ -1,0 +1,47 @@
+{
+  "template": "trading-review",
+  "name": "Daily Trading Review",
+  "mode": "synthesis",
+  "frequency": "daily",
+  "time": "16:30 ET",
+  "moderator": "athena",
+  "participants": [
+    {
+      "agent": "quant",
+      "role": "contributor",
+      "expected_input": "Today's signals, hit rate, active setups for tomorrow"
+    },
+    {
+      "agent": "risk",
+      "role": "contributor",
+      "expected_input": "Current exposure, drawdown, limit utilization, risk events"
+    },
+    {
+      "agent": "flow",
+      "role": "contributor",
+      "expected_input": "Order flow summary, unusual activity, institutional footprints"
+    },
+    {
+      "agent": "exec",
+      "role": "contributor",
+      "expected_input": "Trades executed today, fills vs targets, slippage report"
+    },
+    {
+      "agent": "athena",
+      "role": "moderator",
+      "expected_input": "Synthesize all inputs into daily P&L summary, lessons, tomorrow's plan"
+    }
+  ],
+  "agenda": [
+    "Review today's P&L and trade execution",
+    "Assess current portfolio risk",
+    "Identify lessons learned from today's trades",
+    "Plan setups and watchlist for tomorrow",
+    "Flag any governance or escalation items"
+  ],
+  "output": {
+    "format": "daily-trading-summary",
+    "deliver_to": ["daryl"],
+    "store_in": "memory/decisions/"
+  }
+}

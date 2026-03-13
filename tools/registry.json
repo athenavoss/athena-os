@@ -1,0 +1,514 @@
+[
+  {
+    "name": "alpaca_market_order",
+    "purpose": "Place a market order on Alpaca (equity or crypto)",
+    "category": "trading",
+    "permissions": ["exec"],
+    "input_schema": {
+      "symbol": "string — Ticker symbol (e.g., AAPL, BTC/USD)",
+      "side": "string — buy | sell",
+      "qty": "number — Quantity of shares/units",
+      "time_in_force": "string — day | gtc | ioc | fok"
+    },
+    "output_schema": {
+      "order_id": "string",
+      "status": "string — accepted | filled | rejected",
+      "filled_avg_price": "number",
+      "filled_qty": "number"
+    },
+    "error_behavior": "Returns error object with code and message. Retry on 500, abort on 403/422.",
+    "cost_notes": "No API cost. Trading commissions may apply.",
+    "rate_limits": "200 requests/minute",
+    "paper_trading": true
+  },
+  {
+    "name": "alpaca_limit_order",
+    "purpose": "Place a limit order on Alpaca with specified price",
+    "category": "trading",
+    "permissions": ["exec"],
+    "input_schema": {
+      "symbol": "string",
+      "side": "string — buy | sell",
+      "qty": "number",
+      "limit_price": "number",
+      "time_in_force": "string — day | gtc | ioc | fok"
+    },
+    "output_schema": {
+      "order_id": "string",
+      "status": "string",
+      "limit_price": "number"
+    },
+    "error_behavior": "Reject if limit_price violates tick rules for equities. Retry on 500.",
+    "cost_notes": "No API cost.",
+    "rate_limits": "200 requests/minute",
+    "paper_trading": true
+  },
+  {
+    "name": "alpaca_stop_limit",
+    "purpose": "Place a stop-limit order (crypto supported, equities have tick rules)",
+    "category": "trading",
+    "permissions": ["exec"],
+    "input_schema": {
+      "symbol": "string",
+      "side": "string — buy | sell",
+      "qty": "number",
+      "stop_price": "number",
+      "limit_price": "number",
+      "time_in_force": "string — day | gtc"
+    },
+    "output_schema": {
+      "order_id": "string",
+      "status": "string",
+      "stop_price": "number",
+      "limit_price": "number"
+    },
+    "error_behavior": "Crypto: stop_limit supported directly. Equities: must respect tick size rules.",
+    "cost_notes": "No API cost.",
+    "rate_limits": "200 requests/minute",
+    "paper_trading": true
+  },
+  {
+    "name": "alpaca_positions",
+    "purpose": "Get all open positions or a specific position",
+    "category": "trading",
+    "permissions": ["exec", "risk", "quant", "athena"],
+    "input_schema": {
+      "symbol": "string | null — Specific symbol or null for all"
+    },
+    "output_schema": {
+      "positions": "array — Each with symbol, qty, avg_entry_price, current_price, unrealized_pl, market_value"
+    },
+    "error_behavior": "404 if symbol not found. Retry on 500.",
+    "cost_notes": "Free. Read-only.",
+    "rate_limits": "200 requests/minute",
+    "paper_trading": true
+  },
+  {
+    "name": "alpaca_account",
+    "purpose": "Get account information (buying power, equity, P&L)",
+    "category": "trading",
+    "permissions": ["exec", "risk", "bankroll", "athena"],
+    "input_schema": {},
+    "output_schema": {
+      "equity": "number",
+      "buying_power": "number",
+      "cash": "number",
+      "portfolio_value": "number",
+      "last_equity": "number",
+      "daytrade_count": "number"
+    },
+    "error_behavior": "Retry on 500. 403 = bad credentials.",
+    "cost_notes": "Free. Read-only.",
+    "rate_limits": "200 requests/minute",
+    "paper_trading": true
+  },
+  {
+    "name": "alpaca_bars",
+    "purpose": "Get historical price bars (OHLCV) for a symbol",
+    "category": "market-data",
+    "permissions": ["quant", "risk", "flow", "athena"],
+    "input_schema": {
+      "symbol": "string",
+      "timeframe": "string — 1Min | 5Min | 15Min | 1Hour | 1Day",
+      "start": "string — ISO 8601 datetime",
+      "end": "string — ISO 8601 datetime",
+      "limit": "number — max bars to return (default 100)"
+    },
+    "output_schema": {
+      "bars": "array — Each with timestamp, open, high, low, close, volume"
+    },
+    "error_behavior": "Empty array if no data. 422 for invalid timeframe.",
+    "cost_notes": "Free with Alpaca account.",
+    "rate_limits": "200 requests/minute",
+    "paper_trading": true
+  },
+  {
+    "name": "alpaca_trades",
+    "purpose": "Get recent trades (time & sales) for a symbol",
+    "category": "market-data",
+    "permissions": ["flow", "quant"],
+    "input_schema": {
+      "symbol": "string",
+      "start": "string — ISO 8601",
+      "end": "string — ISO 8601",
+      "limit": "number"
+    },
+    "output_schema": {
+      "trades": "array — Each with timestamp, price, size, exchange"
+    },
+    "error_behavior": "Empty array if no data.",
+    "cost_notes": "Free.",
+    "rate_limits": "200 requests/minute",
+    "paper_trading": true
+  },
+  {
+    "name": "fred_series",
+    "purpose": "Get metadata about a FRED economic data series",
+    "category": "macro-data",
+    "permissions": ["macro", "horizon", "athena"],
+    "input_schema": {
+      "series_id": "string — e.g., GDP, UNRATE, CPIAUCSL, DFF, T10Y2Y"
+    },
+    "output_schema": {
+      "id": "string",
+      "title": "string",
+      "frequency": "string",
+      "units": "string",
+      "last_updated": "string"
+    },
+    "error_behavior": "404 if series not found.",
+    "cost_notes": "Free with API key. 120 requests/minute.",
+    "rate_limits": "120 requests/minute"
+  },
+  {
+    "name": "fred_observations",
+    "purpose": "Get actual data points for a FRED series",
+    "category": "macro-data",
+    "permissions": ["macro", "horizon", "athena"],
+    "input_schema": {
+      "series_id": "string",
+      "observation_start": "string — YYYY-MM-DD",
+      "observation_end": "string — YYYY-MM-DD",
+      "limit": "number"
+    },
+    "output_schema": {
+      "observations": "array — Each with date and value"
+    },
+    "error_behavior": "Empty array if no data in range.",
+    "cost_notes": "Free.",
+    "rate_limits": "120 requests/minute"
+  },
+  {
+    "name": "elevenlabs_tts",
+    "purpose": "Convert text to speech using ElevenLabs API",
+    "category": "audio",
+    "permissions": ["relay", "athena"],
+    "input_schema": {
+      "text": "string — Text to convert (max 5000 chars)",
+      "voice_id": "string — ElevenLabs voice ID",
+      "model": "string — eleven_multilingual_v2",
+      "stability": "number — 0.0-1.0 (default 0.3)",
+      "similarity_boost": "number — 0.0-1.0 (default 0.9)",
+      "style": "number — 0.0-1.0 (default 0.6)"
+    },
+    "output_schema": {
+      "audio_url": "string — URL to generated audio",
+      "duration_seconds": "number"
+    },
+    "error_behavior": "429 = rate limited, wait and retry. 401 = bad API key.",
+    "cost_notes": "$0.30 per 1000 characters. Monitor usage.",
+    "rate_limits": "Varies by plan. ~100 requests/minute."
+  },
+  {
+    "name": "deepgram_stt",
+    "purpose": "Convert speech to text using Deepgram API",
+    "category": "audio",
+    "permissions": ["relay", "athena"],
+    "input_schema": {
+      "audio_url": "string — URL to audio file",
+      "model": "string — nova-2",
+      "language": "string — en",
+      "punctuate": "boolean — true",
+      "diarize": "boolean — false"
+    },
+    "output_schema": {
+      "transcript": "string",
+      "confidence": "number",
+      "words": "array — with timestamps"
+    },
+    "error_behavior": "400 for unsupported format. 402 = insufficient credits.",
+    "cost_notes": "$0.0043 per minute of audio.",
+    "rate_limits": "100 concurrent requests"
+  },
+  {
+    "name": "chromadb_query",
+    "purpose": "Query ChromaDB vector store for semantically similar documents",
+    "category": "knowledge",
+    "permissions": ["vector", "athena", "horizon"],
+    "input_schema": {
+      "collection": "string — Collection name",
+      "query_text": "string — Natural language query",
+      "n_results": "number — Top N results (default 5)",
+      "where": "object — Optional metadata filter"
+    },
+    "output_schema": {
+      "results": "array — Each with document, metadata, distance"
+    },
+    "error_behavior": "Empty results if no matches. Error if collection doesn't exist.",
+    "cost_notes": "Free (self-hosted). Embedding cost via OpenAI.",
+    "rate_limits": "None (local)"
+  },
+  {
+    "name": "chromadb_add",
+    "purpose": "Add documents to ChromaDB vector store",
+    "category": "knowledge",
+    "permissions": ["vector", "athena"],
+    "input_schema": {
+      "collection": "string",
+      "documents": "array — Text documents to embed and store",
+      "metadatas": "array — Metadata objects for each document",
+      "ids": "array — Unique IDs for each document"
+    },
+    "output_schema": {
+      "added": "number — Count of documents added"
+    },
+    "error_behavior": "Error if IDs already exist (use upsert). Batch limit: 100 docs.",
+    "cost_notes": "Embedding cost via OpenAI ($0.0001 per 1K tokens).",
+    "rate_limits": "None (local)"
+  },
+  {
+    "name": "polymarket_markets",
+    "purpose": "Get prediction market data from Polymarket via Gamma API",
+    "category": "prediction-markets",
+    "permissions": ["pulse", "horizon", "athena"],
+    "input_schema": {
+      "query": "string — Search query",
+      "limit": "number — Max results (default 10)",
+      "active": "boolean — Only active markets (default true)"
+    },
+    "output_schema": {
+      "markets": "array — Each with question, outcomes, prices, volume, end_date"
+    },
+    "error_behavior": "Empty array if no matches.",
+    "cost_notes": "Free. No authentication needed.",
+    "rate_limits": "Reasonable use (~60/minute)"
+  },
+  {
+    "name": "coingecko_prices",
+    "purpose": "Get current cryptocurrency prices",
+    "category": "market-data",
+    "permissions": ["quant", "macro", "athena"],
+    "input_schema": {
+      "ids": "string — Comma-separated coin IDs (e.g., bitcoin,ethereum)",
+      "vs_currencies": "string — e.g., usd,btc"
+    },
+    "output_schema": {
+      "prices": "object — Nested by coin ID and currency"
+    },
+    "error_behavior": "Empty object for unknown coins.",
+    "cost_notes": "Free tier: 10-30 calls/minute.",
+    "rate_limits": "10-30 requests/minute (free tier)"
+  },
+  {
+    "name": "coingecko_trending",
+    "purpose": "Get trending cryptocurrencies on CoinGecko",
+    "category": "market-data",
+    "permissions": ["pulse", "quant", "athena"],
+    "input_schema": {},
+    "output_schema": {
+      "coins": "array — Top trending coins with name, symbol, market_cap_rank"
+    },
+    "error_behavior": "Retry on 429.",
+    "cost_notes": "Free.",
+    "rate_limits": "10-30 requests/minute"
+  },
+  {
+    "name": "fear_greed_index",
+    "purpose": "Get CNN Fear & Greed Index value",
+    "category": "sentiment",
+    "permissions": ["pulse", "risk", "athena"],
+    "input_schema": {
+      "days": "number — Historical days (default 1)"
+    },
+    "output_schema": {
+      "value": "number — 0-100",
+      "classification": "string — Extreme Fear | Fear | Neutral | Greed | Extreme Greed",
+      "timestamp": "string"
+    },
+    "error_behavior": "Stale data if API is slow. Cache for 1 hour.",
+    "cost_notes": "Free.",
+    "rate_limits": "Reasonable use"
+  },
+  {
+    "name": "exchange_rates",
+    "purpose": "Get current foreign exchange rates",
+    "category": "market-data",
+    "permissions": ["macro", "quant", "athena"],
+    "input_schema": {
+      "base": "string — Base currency (default USD)",
+      "symbols": "string — Comma-separated target currencies"
+    },
+    "output_schema": {
+      "base": "string",
+      "rates": "object — Currency: rate pairs",
+      "timestamp": "string"
+    },
+    "error_behavior": "Error for unknown currencies.",
+    "cost_notes": "Free tier available.",
+    "rate_limits": "Varies by provider"
+  },
+  {
+    "name": "github_trending",
+    "purpose": "Get trending repositories from GitHub",
+    "category": "intelligence",
+    "permissions": ["horizon", "forge", "athena"],
+    "input_schema": {
+      "language": "string | null — Programming language filter",
+      "since": "string — daily | weekly | monthly"
+    },
+    "output_schema": {
+      "repos": "array — Each with name, description, stars, language, url"
+    },
+    "error_behavior": "Empty array on scrape failure.",
+    "cost_notes": "Free (scraping).",
+    "rate_limits": "Be respectful (~10/minute)"
+  },
+  {
+    "name": "hackernews_top",
+    "purpose": "Get top stories from Hacker News",
+    "category": "intelligence",
+    "permissions": ["horizon", "spark", "athena"],
+    "input_schema": {
+      "limit": "number — Number of stories (default 10, max 30)"
+    },
+    "output_schema": {
+      "stories": "array — Each with title, url, score, author, comments"
+    },
+    "error_behavior": "Empty array on API failure.",
+    "cost_notes": "Free. Official Firebase API.",
+    "rate_limits": "None documented"
+  },
+  {
+    "name": "usgs_earthquakes",
+    "purpose": "Get recent earthquake data from USGS",
+    "category": "intelligence",
+    "permissions": ["prism", "horizon", "athena"],
+    "input_schema": {
+      "min_magnitude": "number — Minimum magnitude (default 4.5)",
+      "days": "number — Look back days (default 7)"
+    },
+    "output_schema": {
+      "earthquakes": "array — Each with magnitude, location, depth, timestamp"
+    },
+    "error_behavior": "Empty array if none match criteria.",
+    "cost_notes": "Free. Public USGS API.",
+    "rate_limits": "Reasonable use"
+  },
+  {
+    "name": "email_send",
+    "purpose": "Send an email via Gmail",
+    "category": "communications",
+    "permissions": ["relay"],
+    "input_schema": {
+      "to": "string — Recipient email",
+      "subject": "string",
+      "body": "string — Plain text or HTML",
+      "cc": "string | null",
+      "bcc": "string | null"
+    },
+    "output_schema": {
+      "message_id": "string",
+      "status": "string — sent | failed"
+    },
+    "error_behavior": "Auth errors → check credentials. Rate limit → wait and retry.",
+    "cost_notes": "Free (Gmail). ATHENA approval required before sending.",
+    "rate_limits": "Gmail daily send limits"
+  },
+  {
+    "name": "web_search",
+    "purpose": "Search the web via Google/Brave",
+    "category": "research",
+    "permissions": ["horizon", "athena", "forge", "nexus"],
+    "input_schema": {
+      "query": "string — Search query",
+      "count": "number — Results to return (default 5)"
+    },
+    "output_schema": {
+      "results": "array — Each with title, url, snippet"
+    },
+    "error_behavior": "Empty results on failure.",
+    "cost_notes": "API cost varies by provider.",
+    "rate_limits": "Varies"
+  },
+  {
+    "name": "web_fetch",
+    "purpose": "Fetch and extract readable content from a URL",
+    "category": "research",
+    "permissions": ["horizon", "athena", "forge"],
+    "input_schema": {
+      "url": "string — URL to fetch",
+      "extract_mode": "string — markdown | text"
+    },
+    "output_schema": {
+      "content": "string — Extracted text/markdown",
+      "title": "string",
+      "url": "string"
+    },
+    "error_behavior": "Timeout after 30s. Error on 4xx/5xx.",
+    "cost_notes": "Free.",
+    "rate_limits": "Respect robots.txt"
+  },
+  {
+    "name": "sqlite_query",
+    "purpose": "Execute SQL queries against the local SQLite database",
+    "category": "data",
+    "permissions": ["forge", "nexus", "athena"],
+    "input_schema": {
+      "query": "string — SQL query",
+      "params": "array — Parameterized values"
+    },
+    "output_schema": {
+      "rows": "array — Result rows",
+      "columns": "array — Column names",
+      "changes": "number — Rows affected (for writes)"
+    },
+    "error_behavior": "SQL syntax error returned in message. No auto-retry.",
+    "cost_notes": "Free (local).",
+    "rate_limits": "None"
+  },
+  {
+    "name": "file_read",
+    "purpose": "Read contents of a file from the filesystem",
+    "category": "system",
+    "permissions": ["all"],
+    "input_schema": {
+      "path": "string — File path (relative or absolute)",
+      "offset": "number — Line to start from (optional)",
+      "limit": "number — Max lines to read (optional)"
+    },
+    "output_schema": {
+      "content": "string — File contents"
+    },
+    "error_behavior": "Error if file not found or permission denied.",
+    "cost_notes": "Free.",
+    "rate_limits": "None"
+  },
+  {
+    "name": "file_write",
+    "purpose": "Write content to a file (create or overwrite)",
+    "category": "system",
+    "permissions": ["forge", "athena", "nexus"],
+    "input_schema": {
+      "path": "string — File path",
+      "content": "string — Content to write"
+    },
+    "output_schema": {
+      "bytes_written": "number",
+      "path": "string"
+    },
+    "error_behavior": "Error if directory doesn't exist or permission denied.",
+    "cost_notes": "Free.",
+    "rate_limits": "None"
+  },
+  {
+    "name": "scanner_run",
+    "purpose": "Run the trading scanner across configured markets and strategies",
+    "category": "trading",
+    "permissions": ["quant", "athena"],
+    "input_schema": {
+      "market": "string — equities | crypto | both",
+      "strategies": "array — Strategy names to scan for",
+      "timeframe": "string — 1m | 5m | 15m | 1h | 4h | 1D",
+      "min_score": "number — Minimum setup quality score (1-10)",
+      "max_results": "number — Max results to return"
+    },
+    "output_schema": {
+      "setups": "array — Each with symbol, strategy, score, entry, stop, target, rr_ratio",
+      "scan_time_ms": "number",
+      "total_scanned": "number"
+    },
+    "error_behavior": "Empty results if no setups found. Error if market data unavailable.",
+    "cost_notes": "Uses Alpaca market data. Free with account.",
+    "rate_limits": "Depends on symbols scanned. ~1 scan per minute recommended."
+  }
+]

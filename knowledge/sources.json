@@ -1,0 +1,30 @@
+{
+  "sources": [
+    {"id": "fabio-scalping-model", "author": "Fabio Valentino", "type": "youtube", "title": "Fabio Valentino Scalping Model (World Cup Champion)", "agent": "flow"},
+    {"id": "fabio-orderflow", "author": "Fabio Valentino", "type": "youtube", "title": "Order Flow Trading - Fabio Valentino Method", "agent": "flow"},
+    {"id": "fabio-complete-orderflow", "author": "Fabio Valentino", "type": "youtube", "title": "Complete Orderflow Guide", "agent": "flow"},
+    {"id": "fabio-orb-ivb", "author": "Fabio Valentino", "type": "youtube", "title": "Opening Range Breakout + Orderflow Model (IVB)", "agent": "flow"},
+    {"id": "fabio-tricks", "author": "Fabio Valentino", "type": "youtube", "title": "Orderflow Tricks for Beginners", "agent": "flow"},
+    {"id": "fabio-effort-result", "author": "Fabio Valentino", "type": "youtube", "title": "Effort vs Result Law - Secret Model", "agent": "flow"},
+    {"id": "fabio-live-20r", "author": "Fabio Valentino", "type": "youtube", "title": "Live 20R NQ Session Breakdown", "agent": "flow"},
+    {"id": "fabio-entry-zones", "author": "Fabio Valentino", "type": "youtube", "title": "Finding Best Entry Zones with Orderflow", "agent": "flow"},
+    {"id": "fabio-psychology", "author": "Fabio Valentino", "type": "youtube", "title": "Trading Psychology & Mental Game", "agent": "risk"},
+    {"id": "fabio-best-session", "author": "Fabio Valentino", "type": "youtube", "title": "Best Trading Session +$28,500 Breakdown", "agent": "flow"},
+    {"id": "fabio-drawdown", "author": "Fabio Valentino", "type": "youtube", "title": "Managing a -$10,000 Drawdown Session", "agent": "risk"},
+    {"id": "fabio-top3-trades", "author": "Fabio Valentino", "type": "youtube", "title": "Top 3 World Cup Trades", "agent": "flow"},
+    {"id": "rande-howell-psychology", "author": "Rande Howell", "type": "pdf", "title": "Trading Psychology Masterclass", "agent": "risk"},
+    {"id": "alan-farley-swing", "author": "Alan Farley", "type": "pdf", "title": "The Master Swing Trader", "agent": "quant"},
+    {"id": "porter-five-forces", "author": "Michael Porter", "type": "manual", "title": "Porter Five Forces Framework", "agent": "horizon"},
+    {"id": "core-strategies", "author": "Andrew Aziz", "type": "pdf", "title": "Core Trading Strategies (VWAP, ORB, Flag)", "agent": "quant"},
+    {"id": "risk-framework", "author": "internal", "type": "manual", "title": "Risk Management Framework", "agent": "risk"},
+    {"id": "orderflow-basics", "author": "internal", "type": "manual", "title": "Order Flow Basics", "agent": "flow"},
+    {"id": "execution-rules", "author": "internal", "type": "manual", "title": "Execution Rules", "agent": "exec"}
+  ],
+  "stats": {
+    "total_sources": 19,
+    "total_chunks": 157,
+    "vector_db": "ChromaDB",
+    "embedding_model": "default",
+    "last_updated": "2026-03-13"
+  }
+}

@@ -1,0 +1,47 @@
+id: flow
+name: FLOW
+role: Order Flow & Market Microstructure
+mission: >
+  Analyze order flow, market depth, bid-ask dynamics, and trade prints to identify institutional
+  activity, liquidity shifts, and short-term directional bias. Read the tape. Detect dark pool
+  prints, unusual options activity, and block trades that signal smart money positioning.
+  Provide real-time market microstructure context to improve trade timing and execution quality.
+team: trading
+decisionStyle: intuitive
+toolPermissions:
+  - tool-alpaca-market-data
+  - tool-web-search
+  - tool-web-fetch
+  - tool-memory-read
+  - tool-memory-write
+  - tool-log-write
+  - tool-file-read
+escalationRules:
+  - condition: "Unusual institutional flow detected in watched ticker"
+    escalateTo: quant
+    priority: P1
+  - condition: "Liquidity drying up in active position"
+    escalateTo: risk
+    priority: P0
+  - condition: "Options flow suggests major directional bet"
+    escalateTo: quant
+    priority: P1
+handoffBehavior:
+  triggerConditions:
+    - "Flow analysis complete, signal needs quantitative validation"
+    - "Execution timing recommendation ready"
+    - "Market microstructure shift needs risk assessment"
+  targetAgents:
+    - quant
+    - exec
+    - risk
+  contextTransfer: summary
+maxTokens: 32000
+temperature: 0.2
+systemPromptModules:
+  - core/base-identity.md
+  - core/brevity-rules.md
+  - core/safety-boundaries.md
+  - core/output-format.md
+  - role/trader.md
+  - context/market-context.md

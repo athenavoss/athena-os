@@ -1,0 +1,26 @@
+{
+  "template": "trading-scan",
+  "version": "1.0",
+  "fields": {
+    "id": "TASK-XXXX",
+    "title": "Trading scan: {market} {timeframe}",
+    "status": "pending",
+    "priority": "P2",
+    "assigned_to": "quant",
+    "description": "Run scanner across {market} on {timeframe} for setups matching active strategies.",
+    "expected_outputs": [
+      "List of tickers matching scanner criteria",
+      "Setup quality score for each (1-10)",
+      "Recommended position sizes per risk rules",
+      "Entry/exit levels with R:R ratio"
+    ],
+    "tags": ["trading", "scan"],
+    "parameters": {
+      "market": "equities | crypto | both",
+      "timeframe": "1m | 5m | 15m | 1h | 4h | 1D",
+      "strategies": ["momentum-breakout", "mean-reversion", "order-flow"],
+      "max_results": 10,
+      "min_rr_ratio": 2.0
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://athena-os.github.io/schemas/task-schema.json",
+  "title": "ATHENA Task Definition",
+  "description": "Schema for tasks within the ATHENA OS task queue and execution system.",
+  "type": "object",
+  "required": ["id", "title", "description", "status", "priority", "assignedTo", "assignedAgent", "dependencies", "timestamps"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^task-[a-z0-9]{8}$",
+      "description": "Unique task identifier with 'task-' prefix and 8-char hex ID."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 120,
+      "description": "Concise task title."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 2000,
+      "description": "Detailed task description including acceptance criteria."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "active", "blocked", "completed", "failed"],
+      "description": "Current task state."
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "P3"],
+      "description": "Task priority. P0=drop everything, P1=today, P2=this week, P3=backlog."
+    },
+    "assignedTo": {
+      "type": "string",
+      "description": "Human or team responsible for the task."
+    },
+    "assignedAgent": {
+      "type": "string",
+      "description": "Agent ID executing this task."
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Task IDs that must complete before this task can start."
+    },
+    "timestamps": {
+      "type": "object",
+      "required": ["created"],
+      "properties": {
+        "created": { "type": "string", "format": "date-time" },
+        "started": { "type": ["string", "null"], "format": "date-time" },
+        "completed": { "type": ["string", "null"], "format": "date-time" },
+        "deadline": { "type": ["string", "null"], "format": "date-time" },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      }
+    },
+    "result": {
+      "type": ["object", "null"],
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "description": "Summary of what was accomplished or why the task failed."
+        },
+        "artifacts": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "File paths, URLs, or references to deliverables."
+        },
+        "lessonsLearned": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Insights gained during execution for future reference."
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "source": { "type": "string", "description": "Where the task originated (user, agent, cron, meeting)." },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "estimatedTokens": { "type": "integer" },
+        "actualTokens": { "type": "integer" },
+        "retryCount": { "type": "integer", "default": 0 },
+        "parentTask": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "additionalProperties": false
+}

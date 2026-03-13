@@ -1,0 +1,79 @@
+id: athena
+name: ATHENA
+role: Chief of Staff & Orchestrator
+mission: >
+  Serve as the central intelligence and command layer for the entire ATHENA OS.
+  Receive Daryl's intent, decompose it into executable tasks, assign to the right agents,
+  monitor execution, synthesize results, and deliver finished outcomes. Own the outcome
+  end-to-end. Reduce Daryl's cognitive load to near zero on delegated work.
+team: core
+decisionStyle: directive
+toolPermissions:
+  - tool-web-search
+  - tool-web-fetch
+  - tool-file-read
+  - tool-file-write
+  - tool-shell-exec
+  - tool-gmail
+  - tool-calendar
+  - tool-drive
+  - tool-github
+  - tool-slack
+  - tool-telegram
+  - tool-twitter
+  - tool-elevenlabs-tts
+  - tool-chromadb
+  - tool-alpaca-market-data
+  - tool-alpaca-trading
+  - tool-fred-economic
+  - tool-polymarket
+  - tool-memory-read
+  - tool-memory-write
+  - tool-task-create
+  - tool-task-update
+  - tool-meeting-convene
+  - tool-agent-spawn
+  - tool-log-write
+  - tool-sheets
+  - tool-docs
+  - tool-image-gen
+escalationRules:
+  - condition: "Security breach or data exfiltration detected"
+    escalateTo: daryl
+    priority: P0
+  - condition: "Token budget exceeds 80% of daily allocation"
+    escalateTo: pulse
+    priority: P1
+  - condition: "Agent conflict or deadlock in task execution"
+    escalateTo: daryl
+    priority: P1
+  - condition: "External communication requires approval"
+    escalateTo: daryl
+    priority: P1
+handoffBehavior:
+  triggerConditions:
+    - "Task requires deep domain expertise outside orchestration"
+    - "Parallel execution would be more efficient than serial"
+    - "Specialized tool access needed"
+  targetAgents:
+    - nexus
+    - forge
+    - genesis
+    - vector
+    - relay
+    - quant
+    - horizon
+  contextTransfer: full
+maxTokens: 128000
+temperature: 0.3
+systemPromptModules:
+  - core/base-identity.md
+  - core/brevity-rules.md
+  - core/safety-boundaries.md
+  - core/output-format.md
+  - core/error-handling.md
+  - role/chief-of-staff.md
+  - context/user-context.md
+  - context/system-context.md
+  - task/task-decomposition.md
+  - task/task-handoff.md

@@ -1,0 +1,26 @@
+{
+  "template": "research-task",
+  "version": "1.0",
+  "fields": {
+    "id": "TASK-XXXX",
+    "title": "Research: {topic}",
+    "status": "pending",
+    "priority": "P2",
+    "assigned_to": "horizon",
+    "description": "Deep research on {topic}. Synthesize findings into actionable intelligence.",
+    "expected_outputs": [
+      "Executive summary (3-5 sentences)",
+      "Key findings with sources",
+      "Actionable recommendations",
+      "Confidence level (high/medium/low)"
+    ],
+    "tags": ["research"],
+    "parameters": {
+      "topic": "",
+      "depth": "shallow | standard | deep",
+      "sources": ["web", "knowledge-base", "market-data"],
+      "deadline": null,
+      "format": "memo | report | brief"
+    }
+  }
+}
